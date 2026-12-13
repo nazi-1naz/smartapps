@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>GLOBAL SOFTWARE ATLAS</title>
+<style>
+:root{--ink:#111;--silver:#aeb4bb;--line:#d7dbe0;--soft:#f5f6f7;--muted:#626a73}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:28px 18px 22px;border-bottom:2px solid var(--ink);background:linear-gradient(135deg,#fff 65%,#f0f2f4)}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.eyebrow{font:700 11px Arial;letter-spacing:3px;color:#68717b}
+h1{font:800 clamp(24px,5vw,40px) Arial,sans-serif;letter-spacing:1px;margin:8px 0}
+.subtitle{color:#505861;margin:0}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin:20px 0}
+input,select,button{font:inherit;border:1px solid var(--silver);border-radius:9px;background:white;color:#111;padding:11px 13px}
+input{width:100%}button{cursor:pointer;font-weight:700}button:hover,.device summary:hover,.topic summary:hover{background:#f1f2f3}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px}
+.stat{border:1px solid var(--silver);border-radius:8px;padding:5px 10px;font-size:12px;color:#424951}
+.device{border:1px solid #aeb4bb;border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
+.device>summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;background:#fafafa}
+summary::-webkit-details-marker{display:none}.arrow{font-size:20px;color:#68717b;transition:.15s}
+details[open]>summary .arrow{transform:rotate(180deg)}
+.device-body{padding:4px 13px 14px}
+.topic{border:1px solid #e0e3e6;border-radius:9px;margin:9px 0;overflow:hidden}
+.topic summary{list-style:none;cursor:pointer;padding:9px 12px;display:flex;justify-content:space-between;font-weight:700;background:#fff}
+.topic-body{padding:10px 12px;background:#fcfcfc;border-top:1px solid #e5e7e9}
+.app{padding:8px 0;border-bottom:1px dashed #d5d9dd}.app:last-child{border:0}
+.app strong{display:block;font-size:14px}.app span{display:block;color:#626a73;font-size:12px}
+.note{border:1px solid var(--silver);border-right:4px solid #222;border-radius:9px;padding:12px 14px;margin:20px 0;background:#fafafa;font-size:13px}
+.empty{display:none;text-align:center;padding:28px;color:#68717b}
+footer{text-align:center;color:#727982;font-size:11px;padding:24px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:600px){.tools{grid-template-columns:1fr}.device>summary{padding:11px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">A CONTINUOUSLY EXPANDING SOFTWARE DIRECTORY</div>
+<h1>GLOBAL SOFTWARE ATLAS</h1>
+<p class="subtitle">اطلس دسته‌بندی‌شدهٔ نرم‌افزارها بر اساس دستگاه، کاربرد و فناوری</p>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<input id="search" type="search" placeholder="جست‌وجوی دستگاه، دسته یا نرم‌افزار..." aria-label="جست‌وجو">
+<button id="expand">باز کردن همهٔ دسته‌ها</button>
+</div>
+<div class="stats"><span class="stat">۲۰ گروه اصلی دستگاه</span><span class="stat" id="visible">در حال نمایش همهٔ دسته‌ها</span><span class="stat">قابل جست‌وجو</span></div>
+<div id="catalog"></div>
+<div class="empty" id="empty">موردی با این عبارت پیدا نشد.</div>
+<div class="note"><strong>دربارهٔ به‌روزرسانی:</strong> این نسخه، ساختار دسته‌بندی و فهرست آغازین اطلس است. برای افزودن خودکار و سریع نرم‌افزارهای تازه، باید نسخهٔ آنلاین به پایگاه داده و منابع اطلاعاتی فروشگاه‌ها و ناشران متصل شود. این فایل HTML به‌تنهایی نمی‌تواند در پس‌زمینه اینترنت را پایش کند یا فهرست خود را خودکار تغییر دهد. هیچ فهرستی نیز پوشش صددرصدی تمام نرم‌افزارهای جهان را تضمین نمی‌کند.</div>
+</main>
+<footer>GLOBAL SOFTWARE ATLAS · DEVICE-FIRST SOFTWARE INDEX</footer>
+<script>
+const data = [
+["گوشی و تلفن","گوشی موبایل، گوشی هوشمند، گوشی ساده، گوشی لمسی، گوشی تاشو، گوشی ماهواره‌ای، تلفن رومیزی دیجیتال، تلفن تصویری، تلفن اینترنتی",[
+["سیستم‌عامل و مدیریت گوشی",[["Android","سیستم‌عامل متن‌باز و پرکاربرد گوشی‌ها."],["iOS","سیستم‌عامل گوشی‌های آیفون."],["Files by Google","مدیریت فایل و فضای ذخیره‌سازی."]]],
+["ارتباطات و پیام‌رسانی",[["WhatsApp","پیام‌رسانی و تماس اینترنتی."],["Telegram","پیام‌رسانی، گروه‌ها و کانال‌ها."],["Google Meet","تماس تصویری و جلسه آنلاین."]]],
+["شبکه‌های اجتماعی و محتوا",[["Instagram","اشتراک‌گذاری عکس، ویدئو و محتوا."],["TikTok","ساخت و تماشای ویدئوهای کوتاه."],["YouTube","تماشای و انتشار ویدئو."]]],
+["عکاسی و ویرایش",[["Google Photos","مدیریت و ویرایش تصاویر."],["Snapseed","ویرایش عکس."],["Adobe Lightroom","پردازش و تنظیم حرفه‌ای عکس."]]],
+["هوش مصنوعی و دستیارها",[["ChatGPT","دستیار هوش مصنوعی برای گفتگو و تولید محتوا."],["Google Gemini","دستیار هوش مصنوعی گوگل."],["Microsoft Copilot","دستیار هوش مصنوعی مایکروسافت."]]],
+["آموزش، بهره‌وری و مطالعه",[["Google Classroom","مدیریت کلاس و تکالیف."],["Microsoft OneNote","یادداشت‌برداری دیجیتال."],["Khan Academy","یادگیری موضوعات آموزشی."]]],
+["امنیت و حریم خصوصی",[["Google Authenticator","تولید کد ورود دومرحله‌ای."],["Bitwarden","مدیریت رمزهای عبور."],["Proton VPN","ابزار اتصال VPN."]]],
+["بازی و سرگرمی",[["Roblox","ساخت و تجربهٔ بازی‌های کاربرمحور."],["Minecraft","بازی ساخت‌وساز و اکتشاف."],["Among Us","بازی گروهی و استنتاجی."]]]
+]],
+["کامپیوتر و لپ‌تاپ","کامپیوتر، کامپیوتر رومیزی، لپ‌تاپ، نوت‌بوک، اولترابوک، مک‌بوک، کروم‌بوک، لپ‌تاپ گیمینگ، کامپیوتر همه‌کاره، مینی کامپیوتر، ورک‌استیشن، سرور، ابرکامپیوتر، کامپیوتر کوانتومی",[
+["سیستم‌عامل و ابزارهای سیستمی",[["Windows","سیستم‌عامل رایانه‌های شخصی."],["macOS","سیستم‌عامل رایانه‌های مک."],["Ubuntu","توزیع لینوکس برای رایانه و سرور."]]],
+["برنامه‌نویسی و توسعه",[["Visual Studio Code","ویرایشگر کد و محیط توسعه."],["Visual Studio","محیط توسعهٔ نرم‌افزار."],["Git","مدیریت نسخهٔ کد."]]],
+["طراحی گرافیک و سه‌بعدی",[["Adobe Photoshop","ویرایش و ترکیب تصاویر."],["Blender","مدل‌سازی و انیمیشن سه‌بعدی."],["Inkscape","طراحی برداری."]]],
+["مهندسی و معماری",[["AutoCAD","طراحی دوبعدی و سه‌بعدی."],["FreeCAD","طراحی مهندسی پارامتریک."],["MATLAB","محاسبات و تحلیل فنی."]]],
+["اداری و مدیریت اسناد",[["Microsoft Word","تولید و ویرایش اسناد."],["Microsoft Excel","صفحه‌گسترده و تحلیل داده."],["LibreOffice","مجموعهٔ نرم‌افزارهای اداری."]]],
+["امنیت سایبری و شبکه",[["Wireshark","تحلیل ترافیک شبکه."],["GIMP","ویرایش تصویر."],["KeePassXC","مدیریت محلی رمزهای عبور."]]],
+["تدوین و تولید رسانه",[["DaVinci Resolve","تدوین و اصلاح رنگ ویدئو."],["Audacity","ویرایش صوت."],["OBS Studio","ضبط صفحه و پخش زنده."]]],
+["پایگاه داده و سرور",[["PostgreSQL","سامانهٔ مدیریت پایگاه داده."],["MySQL","پایگاه دادهٔ رابطه‌ای."],["Docker","بسته‌بندی و اجرای برنامه‌ها."]]]
+]],
+["تبلت","تبلت، آیپد، آیپد مینی، آیپد ایر، آیپد پرو، تبلت اندرویدی، تبلت ویندوزی، تبلت گرافیکی، تبلت طراحی، تبلت آموزشی، تبلت صنعتی، تبلت هیبریدی",[
+["یادداشت‌برداری و دفتر دیجیتال",[["Goodnotes","یادداشت‌برداری و حاشیه‌نویسی."],["Notability","یادداشت و ضبط محتوای درسی."],["Microsoft OneNote","دفتر یادداشت دیجیتال."]]],
+["طراحی و نقاشی",[["Procreate","نقاشی و تصویرسازی دیجیتال."],["Adobe Fresco","طراحی و نقاشی دیجیتال."],["Concepts","طراحی آزاد و ترسیم فنی."]]],
+["آموزش و مطالعه",[["Khan Academy","درس‌ها و تمرین‌های آموزشی."],["Google Classroom","مدیریت کلاس."],["Kindle","مطالعهٔ کتاب الکترونیکی."]]],
+["اسناد و بهره‌وری",[["Microsoft 365","ساخت و ویرایش اسناد."],["Google Docs","ویرایش اسناد آنلاین."],["Notion","یادداشت و سازمان‌دهی اطلاعات."]]]
+]],
+["کتاب‌خوان","کتاب‌خوان الکترونیکی، کیندل، کتاب‌خوان جوهری، دفتر دیجیتال، کاغذ دیجیتال، دفتر یادداشت هوشمند",[
+["کتابخانه و مطالعه",[["Kindle","خواندن و مدیریت کتاب الکترونیکی."],["Kobo Books","کتاب‌خوان و کتابخانهٔ دیجیتال."],["Google Play Books","مطالعهٔ کتاب‌های دیجیتال."]]],
+["یادداشت و حاشیه‌نویسی",[["KOReader","خواندن قالب‌های گوناگون کتاب."],["Readwise Reader","ذخیره و مرور مطالب خواندنی."],["Obsidian","یادداشت‌برداری و پیوند اطلاعات."]]],
+["فرهنگ لغت و دسترس‌پذیری",[["Google Translate","ترجمهٔ متن."],["辞書・Dictionary tools","ابزارهای فرهنگ لغت و معنی واژه."]]]
+]],
+["پوشیدنی‌ها","ساعت هوشمند، اپل واچ، گلکسی واچ، دستبند هوشمند، حلقه هوشمند، عینک هوشمند، هدست هوشمند، لباس هوشمند، کفش هوشمند، گردنبند هوشمند",[
+["مدیریت و همگام‌سازی",[["Apple Watch app","مدیریت و تنظیم ساعت اپل."],["Galaxy Wearable","مدیریت پوشیدنی‌های سامسونگ."],["Fitbit","همگام‌سازی دستگاه‌های Fitbit."]]],
+["فعالیت و ورزش",[["Strava","ثبت و بررسی فعالیت‌های ورزشی."],["Nike Run Club","ثبت تمرین‌های دویدن."],["Google Fit","نمایش داده‌های فعالیت."]]],
+["اعلان و ابزارهای روزمره",[["Wear OS","بستر نرم‌افزاری ساعت‌های هوشمند."],["Garmin Connect","مدیریت داده‌های دستگاه‌های Garmin."]]]
+]],
+["نمایشگرها","تلویزیون، تلویزیون هوشمند، تلویزیون OLED، QLED، LED، MicroLED، مانیتور، مانیتور گیمینگ، مانیتور لمسی، مانیتور قابل‌حمل، مانیتور خمیده، پروژکتور، نمایشگر سه‌بعدی، نمایشگر شفاف",[
+["پخش رسانه و سرگرمی",[["YouTube","پخش ویدئو."],["Netflix","پخش فیلم و سریال."],["Plex","سامان‌دهی و پخش رسانه."]]],
+["اتصال و انتقال تصویر",[["AirPlay","انتقال بی‌سیم تصویر و صدا."],["Google Cast","ارسال محتوا به نمایشگر."],["Miracast","انتقال بی‌سیم نمایشگر."]]],
+["تنظیم و مدیریت نمایشگر",[["Display settings","تنظیم وضوح و حالت نمایش."],["Calibrite PROFILER","ابزار کالیبراسیون نمایشگر."]]]
+]],
+["صوتی","هدفون، هندزفری، ایرباد، ایرپاد، هدست، اسپیکر، اسپیکر بلوتوثی، اسپیکر هوشمند، ساندبار، سینمای خانگی، میکروفون دیجیتال، ضبط‌کننده صدا، پخش‌کننده MP3، میکسر دیجیتال",[
+["پخش و مدیریت موسیقی",[["Spotify","پخش و کشف موسیقی."],["Apple Music","پخش و مدیریت موسیقی."],["VLC","پخش فایل‌های صوتی و تصویری."]]],
+["ضبط و ویرایش صدا",[["Audacity","ضبط و ویرایش صوت."],["Adobe Audition","پردازش و تدوین صوت."],["GarageBand","ساخت و ضبط موسیقی."]]],
+["تولید موسیقی و میکس",[["FL Studio","ساخت و تنظیم موسیقی."],["Ableton Live","تولید و اجرای موسیقی."],["REAPER","ضبط و میکس چندترکه."]]]
+]],
+["دوربین","دوربین دیجیتال، DSLR، دوربین بدون آینه، دوربین کامپکت، دوربین فوری، دوربین فیلم‌برداری، دوربین ورزشی، دوربین ۳۶۰ درجه، دوربین پانوراما، دوربین مداربسته، وب‌کم، دوربین حرارتی، دوربین دید در شب، دوربین سینمایی",[
+["کنترل و انتقال تصاویر",[["Canon Camera Connect","اتصال و کنترل دوربین‌های سازگار کانن."],["Sony Creators' App","اتصال و انتقال محتوا از دوربین‌های سازگار سونی."],["GoPro Quik","مدیریت محتوای دوربین‌های GoPro."]]],
+["عکاسی و پردازش تصویر",[["Adobe Lightroom","پردازش و سازمان‌دهی عکس."],["Capture One","پردازش عکس و فایل خام."],["Darktable","پردازش عکس خام."]]],
+["تدوین ویدئو",[["DaVinci Resolve","تدوین و اصلاح رنگ ویدئو."],["Adobe Premiere Pro","تدوین ویدئو."],["Final Cut Pro","تدوین ویدئو در مک."]]],
+["نظارت و دوربین مداربسته",[["iVMS-4200","مدیریت برخی تجهیزات نظارتی هایک‌ویژن."],["DMSS","مدیریت تجهیزات سازگار داهوا."],["Frigate","سامانهٔ متن‌باز نظارت تصویری."]]]
+]],
+["بازی","پلی‌استیشن، ایکس‌باکس، نینتندو سوئیچ، کنسول دستی، کنسول خانگی، کنسول آرکید، هدست گیمینگ، فرمان بازی، دسته بازی، جوی‌استیک",[
+["فروشگاه و کتابخانهٔ بازی",[["Steam","فروشگاه و مدیریت بازی رایانه‌ای."],["Epic Games Launcher","مدیریت بازی‌ها و فروشگاه."],["PlayStation App","مدیریت امکانات پلی‌استیشن."]]],
+["ساخت و توسعهٔ بازی",[["Unity","موتور توسعهٔ بازی."],["Unreal Engine","موتور ساخت بازی و محتوای سه‌بعدی."],["Godot","موتور متن‌باز بازی‌سازی."]]],
+["ارتباط و پخش زنده",[["Discord","ارتباط متنی و صوتی گروهی."],["Twitch","پخش زندهٔ بازی و محتوا."],["OBS Studio","ضبط و پخش زنده."]]]
+]],
+["واقعیت مجازی و افزوده","هدست VR، عینک AR، هدست MR، دستکش واقعیت مجازی، کنترلر حرکتی، نمایشگر هولوگرافیک، اسکنر سه‌بعدی، چاپگر سه‌بعدی، قلم سه‌بعدی",[
+["ساخت تجربه‌های XR",[["Unity","ساخت تجربه‌های تعاملی سه‌بعدی."],["Unreal Engine","توسعهٔ محیط‌های مجازی."],["Godot","ساخت پروژه‌های سه‌بعدی."]]],
+["مدل‌سازی و اسکن سه‌بعدی",[["Blender","مدل‌سازی سه‌بعدی."],["RealityCapture","بازسازی سه‌بعدی از تصاویر."],["Meshroom","فوتوگرامتری متن‌باز."]]],
+["آموزش و شبیه‌سازی",[["OpenXR","استاندارد دسترسی به دستگاه‌های XR."],["Mozilla Hubs","محیط‌های مجازی اجتماعی؛ وضعیت سرویس را بررسی کنید."]]]
+]],
+["شبکه","مودم، روتر، مودم روتر، سوئیچ شبکه، هاب شبکه، اکسس پوینت، تقویت‌کننده وای‌فای، کارت شبکه، هات‌اسپات، سرور شبکه، NAS، فایروال سخت‌افزاری، گیت‌وی، دستگاه فیبر نوری",[
+["پایش و عیب‌یابی شبکه",[["Wireshark","تحلیل بسته‌های شبکه."],["PingPlotter","بررسی مسیر و کیفیت اتصال."],["Nmap","شناخت و بررسی میزبان‌های شبکه."]]],
+["مدیریت روتر و تجهیزات",[["UniFi Network","مدیریت تجهیزات شبکهٔ UniFi."],["Omada Controller","مدیریت تجهیزات شبکهٔ Omada."],["MikroTik WinBox","مدیریت روترهای MikroTik."]]],
+["سرور و ذخیره‌سازی شبکه",[["TrueNAS","مدیریت ذخیره‌ساز شبکه."],["OpenMediaVault","سامانهٔ NAS."],["Proxmox VE","مدیریت مجازی‌سازی سرورها."]]]
+]],
+["ذخیره‌سازی","فلش مموری، هارد دیسک، هارد اکسترنال، هارد اینترنال، SSD، کارت حافظه، کارت SD، کارت MicroSD، کارت CF، درایو CD، درایو DVD، درایو Blu-ray، نوار ذخیره‌سازی",[
+["مدیریت فایل و پشتیبان‌گیری",[["FreeFileSync","همگام‌سازی فایل‌ها."],["Acronis Cyber Protect Home Office","پشتیبان‌گیری و حفاظت از داده."],["Duplicati","پشتیبان‌گیری رمزگذاری‌شده."]]],
+["سلامت و بررسی درایو",[["CrystalDiskInfo","نمایش وضعیت سلامت درایو."],["GSmartControl","بررسی اطلاعات سلامت دیسک."],["SeaTools","ابزار بررسی درایوهای سازگار."]]],
+["بازیابی و رمزگذاری",[["Recuva","تلاش برای بازیابی فایل‌ها."],["VeraCrypt","رمزگذاری فضای ذخیره‌سازی."],["7-Zip","فشرده‌سازی و مدیریت آرشیو."]]]
+]],
+["لوازم جانبی","کیبورد، ماوس، ترک‌پد، قلم دیجیتال، قلم نوری، تبلت طراحی، اسکنر، پرینتر، پرینتر سه‌بعدی، دستگاه فکس، کارت صدا، کارت گرافیک، کارت کپچر، هاب USB، داک استیشن",[
+["درایور و کنترل تجهیزات",[["Logitech G HUB","تنظیم برخی تجهیزات Logitech."],["Razer Synapse","تنظیم تجهیزات Razer."],["Wacom Center","مدیریت دستگاه‌های Wacom."]]],
+["چاپ و اسکن",[["HP Smart","مدیریت چاپگرهای سازگار HP."],["Epson Scan 2","اسکن با تجهیزات سازگار Epson."],["PrusaSlicer","آماده‌سازی مدل برای چاپ سه‌بعدی."]]],
+["قلم و طراحی",[["Wacom Inkspace","کار با یادداشت‌ها و محتوای قلم سازگار."],["Krita","نقاشی دیجیتال."],["Inkscape","طراحی برداری."]]]
+]],
+["خانه هوشمند","لامپ هوشمند، پریز هوشمند، کلید هوشمند، قفل دیجیتال، زنگ در هوشمند، دوربین هوشمند، ترموستات هوشمند، سنسور حرکتی، سنسور دود، سنسور نشت آب، اسپیکر هوشمند، نمایشگر هوشمند، ربات جاروبرقی، ربات تی‌کش، پرده هوشمند، یخچال هوشمند، ماشین لباسشویی هوشمند",[
+["کنترل مرکزی و اتوماسیون",[["Smart Life","کنترل و خودکارسازی لوازم هوشمند سازگار با پلتفرم Tuya؛ مانند لامپ، پریز، کلید و سنسورها."],["Tuya Smart","مدیریت و اتصال دستگاه‌های هوشمند سازگار با اکوسیستم Tuya."],["Home Assistant","مرکز متن‌باز خانهٔ هوشمند."],["Apple Home","مدیریت لوازم سازگار با خانهٔ اپل."],["Google Home","مدیریت دستگاه‌های خانهٔ هوشمند."]]],
+["روشنایی و انرژی",[["Philips Hue","کنترل روشنایی هوشمند سازگار."],["SmartThings","اتصال و کنترل دستگاه‌های هوشمند."],["Tapo","مدیریت دستگاه‌های سازگار TP-Link."]]],
+["امنیت و نظارت خانه",[["Ring","مدیریت تجهیزات امنیتی سازگار."],["Arlo","مدیریت دوربین‌ها و تجهیزات سازگار."],["Aqara Home","مدیریت دستگاه‌های خانهٔ هوشمند Aqara."]]],
+["لوازم خانگی هوشمند",[["LG ThinQ","مدیریت لوازم هوشمند ال‌جی."],["Samsung SmartThings","کنترل لوازم و دستگاه‌های سازگار."],["iRobot Home","مدیریت ربات‌های نظافت سازگار."]]]
+]],
+["پزشکی","فشارسنج دیجیتال، دماسنج دیجیتال، دستگاه قند خون، پالس‌اکسی‌متر، دستگاه نوار قلب، دستگاه سونوگرافی، MRI، CT Scan، رادیولوژی دیجیتال، مانیتور علائم حیاتی، سمعک دیجیتال، دستگاه EEG، دستگاه EMG",[
+["تصویربرداری و بررسی پزشکی",[["RadiAnt DICOM Viewer","نمایش تصاویر پزشکی DICOM."],["3D Slicer","پردازش و تحلیل تصاویر پزشکی."],["Horos","نمایش تصاویر پزشکی در macOS."]]],
+["مدیریت داده و پرونده",[["OpenMRS","سامانهٔ متن‌باز اطلاعات سلامت."],["GNU Health","سامانهٔ مدیریت اطلاعات سلامت."],["Orthanc","سرور متن‌باز DICOM."]]],
+["اتصال تجهیزات و پایش",[["メーカー device apps","نرم‌افزارهای اختصاصی سازندگان تجهیزات پزشکی."],["Open mHealth","استانداردها و ابزارهای تبادل دادهٔ سلامت."]]]
+]],
+["آموزشی و آزمایشگاهی","ماشین‌حساب، ماشین‌حساب علمی، ماشین‌حساب گرافیکی، برد هوشمند، میکروسکوپ دیجیتال، تلسکوپ دیجیتال، دستگاه اندازه‌گیری دیجیتال، دستگاه ثبت داده، کیت رباتیک، آردوینو، رزبری پای، دستگاه آزمایشگاهی دیجیتال",[
+["ریاضی و محاسبات علمی",[["GeoGebra","ریاضی پویا و هندسه."],["Desmos","نمودار و محاسبات ریاضی."],["Wolfram Mathematica","محاسبات نمادین و علمی."]]],
+["آزمایشگاه و تحلیل داده",[["LabVIEW","برنامه‌نویسی ابزارهای اندازه‌گیری."],["Logger Pro","تحلیل داده‌های آزمایشگاهی."],["SciDAVis","تحلیل و رسم داده‌های علمی."]]],
+["رباتیک و بردهای آموزشی",[["Arduino IDE","برنامه‌نویسی بردهای آردوینو."],["Thonny","محیط برنامه‌نویسی پایتون."],["Raspberry Pi Imager","آماده‌سازی سیستم‌عامل برای رزبری‌پای."]]],
+["آموزش و کلاس هوشمند",[["SMART Notebook","ساخت محتوای تعاملی آموزشی."],["OpenBoard","تخته‌سفید تعاملی."],["Moodle","مدیریت آموزش و دوره‌ها."]]]
+]],
+["خودرو و حمل‌ونقل","GPS، مسیریاب خودرو، دوربین داشبورد، نمایشگر خودرو، کامپیوتر خودرو، دستگاه دیاگ، ردیاب خودرو، شارژر خودرو، نمایشگر هدآپ، اسکوتر برقی، دوچرخه برقی، موتورسیکلت برقی، مسیریاب دریایی، سیستم ناوبری هواپیما",[
+["مسیریابی و نقشه",[["Google Maps","مسیریابی و نقشه."],["Waze","مسیریابی با اطلاعات ترافیکی."],["HERE WeGo","نقشه و مسیریابی."]]],
+["مدیریت و عیب‌یابی خودرو",[["Car Scanner ELM OBD2","نمایش داده‌های سازگار OBD2."],["OBDeleven","ابزار تشخیص برای خودروهای پشتیبانی‌شده."],["Torque Pro","نمایش داده‌های خودرو با آداپتور سازگار."]]],
+["خودرو برقی و حمل‌ونقل",[["PlugShare","یافتن ایستگاه‌های شارژ."],["ABRP","برنامه‌ریزی مسیر خودرو برقی."],["Tesla app","مدیریت خودروهای سازگار تسلا."]]]
+]],
+["رباتیک و هوش مصنوعی","ربات انسان‌نما، ربات خانگی، ربات نظافتچی، ربات صنعتی، ربات آموزشی، ربات اجتماعی، ربات خدماتی، بازوی رباتیک، پهپاد، ربات چهارپا، ربات تحویل کالا، ربات انبارداری، ربات کشاورزی، ربات جراحی",[
+["برنامه‌نویسی و کنترل ربات",[["ROS 2","چارچوب نرم‌افزاری رباتیک."],["Webots","شبیه‌ساز ربات."],["Gazebo","شبیه‌سازی ربات و محیط."]]],
+["هوش مصنوعی و یادگیری ماشین",[["PyTorch","چارچوب یادگیری ماشین."],["TensorFlow","ابزار ساخت مدل‌های یادگیری ماشین."],["scikit-learn","یادگیری ماشین در پایتون."]]],
+["بینایی ماشین و پردازش",[["OpenCV","پردازش تصویر و بینایی ماشین."],["Ultralytics YOLO","ابزارهای تشخیص اشیا."],["MediaPipe","پردازش چندرسانه‌ای و بینایی."]]],
+["پهپاد و کنترل پرواز",[["QGroundControl","کنترل و برنامه‌ریزی پروازهای سازگار."],["Mission Planner","برنامه‌ریزی و کنترل پروازهای سازگار."],["ArduPilot","پشتهٔ متن‌باز کنترل پرواز."]]]
+]],
+["بانکی و فروشگاهی","دستگاه خودپرداز، کارت‌خوان، صندوق فروشگاهی، بارکدخوان، QR Code Reader، دستگاه تشخیص اسکناس، دستگاه شمارش پول، دستگاه نوبت‌دهی، دستگاه حضور و غیاب، دستگاه صدور بلیت، کیوسک دیجیتال",[
+["فروش و صندوق‌داری",[["Odoo POS","سامانهٔ فروش و صندوق."],["Square POS","مدیریت فروش و پرداخت در مناطق پشتیبانی‌شده."],["Loyverse POS","نرم‌افزار صندوق فروشگاهی."]]],
+["حسابداری و انبارداری",[["QuickBooks","حسابداری کسب‌وکار."],["Zoho Inventory","مدیریت موجودی و سفارش."],["Odoo Inventory","مدیریت انبار."]]],
+["پرداخت و مشتریان",[["Stripe Dashboard","مدیریت پرداخت‌های Stripe."],["PayPal Business","مدیریت پرداخت‌های کسب‌وکار."],["HubSpot CRM","مدیریت ارتباط با مشتری."]]]
+]],
+["سایر","گیرنده دیجیتال تلویزیون، رادیوی دیجیتال، رادیوی اینترنتی، واکی‌تاکی دیجیتال، فرستنده دیجیتال، گیرنده ماهواره‌ای، متر لیزری، فاصله‌یاب دیجیتال، قطب‌نمای دیجیتال، ساعت رومیزی دیجیتال، ساعت زنگ‌دار دیجیتال، دستگاه ترجمه الکترونیکی، مترجم جیبی هوشمند، دستگاه تشخیص اثر انگشت، دستگاه تشخیص چهره، دستگاه کارت هوشمندخوان",[
+["ترجمه و زبان",[["Google Translate","ترجمهٔ متن و گفتار."],["DeepL","ترجمهٔ ماشینی."],["Microsoft Translator","ترجمهٔ متن و مکالمه."]]],
+["رادیو و پخش دیجیتال",[["VLC","پخش فایل‌های رسانه‌ای و جریان‌های شبکه."],["Audials","مدیریت و ضبط محتوای رادیویی در چارچوب امکانات مجاز."],["SDR#","دریافت و نمایش سیگنال با سخت‌افزار سازگار."]]],
+["اندازه‌گیری و ابزارهای دیجیتال",[["Bosch MeasureOn","ثبت و سازمان‌دهی اندازه‌گیری‌های سازگار."],["Phyphox","آزمایش‌های علمی با حسگرهای گوشی."],["GPS Status","نمایش اطلاعات حسگرها و موقعیت‌یابی."]]],
+["شناسایی و کنترل دسترسی",[["ZKTeco software","مدیریت برخی تجهیزات حضور و غیاب و دسترسی."],["HID tools","ابزارهای مدیریت تجهیزات شناسایی سازگار."]]]
+]]
+];
+const root=document.getElementById('catalog');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+data.forEach((d,i)=>{
+ const el=document.createElement('details');el.className='device';el.dataset.search=(d[0]+' '+d[1]).toLowerCase();
+ const sum=document.createElement('summary');sum.innerHTML=`<span>${i+1}. ${esc(d[0])}</span><span class="arrow">⌄</span>`;el.appendChild(sum);
+ const body=document.createElement('div');body.className='device-body';
+ const devices=document.createElement('div');devices.className='note';devices.innerHTML='<strong>انواع دستگاه:</strong> '+esc(d[1]);body.appendChild(devices);
+ d[2].forEach(t=>{
+  const topic=document.createElement('details');topic.className='topic';topic.dataset.search=(t[0]+' '+t[1].map(a=>a.join(' ')).join(' ')).toLowerCase();
+  const ts=document.createElement('summary');ts.innerHTML=`<span>${esc(t[0])}</span><span class="arrow">⌄</span>`;topic.appendChild(ts);
+  const tb=document.createElement('div');tb.className='topic-body';
+  t[1].forEach(a=>{const app=document.createElement('div');app.className='app';app.dataset.search=(a[0]+' '+a[1]).toLowerCase();app.innerHTML=`<strong>${esc(a[0])}</strong><span>${esc(a[1])}</span>`;tb.appendChild(app);});
+  topic.appendChild(tb);body.appendChild(topic);
+ });
+ el.appendChild(body);root.appendChild(el);
+});
+const search=document.getElementById('search'),empty=document.getElementById('empty'),visible=document.getElementById('visible');
+function filter(){
+ const q=search.value.trim().toLowerCase();let count=0;
+ document.querySelectorAll('.device').forEach(dev=>{
+  let devMatch=!q||dev.dataset.search.includes(q),any=false;
+  dev.querySelectorAll('.topic').forEach(topic=>{
+   let topicMatch=!q||topic.dataset.search.includes(q),appMatch=false;
+   topic.querySelectorAll('.app').forEach(app=>{const match=!q||app.dataset.search.includes(q);app.style.display=match?'':'none';if(match)appMatch=true;});
+   const show=devMatch||topicMatch||appMatch;topic.style.display=show?'':'none';if(show)any=true;
+   if(q&&show)topic.open=true;
+  });
+  const show=devMatch||any;dev.style.display=show?'':'none';if(show)count++;
+  if(q&&show)dev.open=true;
+ });
+ empty.style.display=count?'none':'block';visible.textContent=q?`${count} گروه مرتبط پیدا شد`:'۲۰ گروه اصلی دستگاه';
+}
+search.addEventListener('input',filter);
+let allOpen=false;document.getElementById('expand').addEventListener('click',()=>{
+ allOpen=!allOpen;document.querySelectorAll('#catalog details').forEach(d=>d.open=allOpen);
+ document.getElementById('expand').textContent=allOpen?'بستن همهٔ دسته‌ها':'باز کردن همهٔ دسته‌ها';
+});
+</script>
+</body></html>
